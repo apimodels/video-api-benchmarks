@@ -6,7 +6,7 @@
 
 Reproducible benchmark scripts, weekly archived 30-day production reliability snapshots, 100-clip unit economics, and importable **n8n** workflows comparing 18 flagship AI video generation APIs — **Veo 3.1**, **Seedance 2.5 / 2.0**, **Grok Imagine Video 1.5**, **Gemini Omni Video**, **Kling 4.0 / V3**, **Wan 3.0**, **MiniMax H3**, **LTX 2.5**, and **Digital Human** — behind one unified endpoint (`POST https://api.apimodels.app/v1/video/generations`).
 
-> 中文说明与完整对比表见 **[README.zh-CN.md](./README.zh-CN.md)**  
+> Languages: **English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Português](./README.pt.md)  
 > Live pricing & automatic updates: **[apimodels.app/compare/ai-video-api-pricing](https://apimodels.app/compare/ai-video-api-pricing)**  
 > Machine-readable 30-day reliability feed (no auth): **`GET https://apimodels.app/api/v1/reliability`**
 

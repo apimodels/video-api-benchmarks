@@ -1,0 +1,28 @@
+# Comparativo 2026 de APIs de Geração de Vídeo IA: Preços, Confiabilidade (30 dias) e Templates n8n
+
+[![Comparativo ao vivo](https://img.shields.io/badge/Live%20Leaderboard-apimodels.app-F5FF60)](https://apimodels.app/pt/compare/ai-video-api-pricing)
+[![JSON Confiabilidade 30d](https://img.shields.io/badge/30d%20Reliability-JSON%20Feed-blue)](https://apimodels.app/api/v1/reliability)
+
+Scripts reproduzíveis em Python, snapshots semanais de taxa de sucesso medida em produção (30 dias), cálculo real para 100 vídeos e fluxos importáveis no **n8n** comparando 18 modelos principais: **Veo 3.1, Seedance 2.5 / 2.0, Grok Imagine Video 1.5, Gemini Omni Video, Kling 4.0, Wan 3.0, MiniMax H3, LTX 2.5 e Digital Human**.
+
+> Languages: [English](./README.md) · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · **Português**
+
+## Ranking 2026 de APIs de Vídeo IA (verificado em 2026-12-04)
+
+Todos os modelos usam `POST https://api.apimodels.app/v1/video/generations` na [APIMODELS](https://apimodels.app/pt/unified-api) com uma única chave de API e saldo pré-pago em USD a partir de $10 ($0.20 de teste). Chamadas que falham ou sofrem bloqueio de moderação **nunca são cobradas ($0)**.
+
+| Campeão da categoria | Model ID | Preço APIMODELS | Tabela oficial / economia | Sucesso medido (30d) | Melhor caso de uso |
+|---|---|---:|---:|---:|---|
+| **#1 Economia oficial (720p)** | `veo-3.1-fast-hd` | **$0.08 / clipe** | $0.80 (**-90%**) | Ativo | Clipes 720p sem configurar Vertex AI |
+| **#1 Economia oficial (1080p)** | `veo-3.1-fast-fhd` | **$0.088 / clipe** | $0.96 (**-91%**) | Ativo | Vídeo 1080p por menos de 10% do preço oficial |
+| **#1 1080p 8s com áudio** | `veo-3.1` | **$1.00 / clipe** | $3.20 (**-69%**) | Ativo | Cenas comerciais 1080p com áudio nativo |
+| **#1 Confiabilidade 99.9%** | `dreamina-seedance-2-0-mini` | **a partir de $0.0225/s** | $0.036/s (**-37,5%**) | **99.9%** | Alto volume em redes sociais com 99.9% de sucesso |
+| **#1 Edição estável (99.9%)** | `gemini-omni-flash` | **a partir de $0.36** | $0.608 (**-41%**) | **99.9%** | Edição e geração multimodal confiável |
+| **#1 Áudio nativo acessível** | `grok-imagine-video-1.5` | **a partir de $0.03/s** (720p $0.04/s) | $0.08/s (**-62,5%**) | Ativo | Clipes curtos com diálogos e efeitos sincronizados |
+| **#1 Multirreferência e 30s** | `seedance-2.5` | **a partir de $0.120/s** | Acesso global direto | **98.8%** | 4–30s, até 50 referências multimodais, saída MOV |
+| **#1 Rascunhos rápidos** | `minimax-h3-lite` | **a partir de $0.01/s** | Menor tarifa | Ativo | Storyboards 480P antes de finalizar no Kling 4.0 / Seedance |
+| **#1 Lip-sync em vídeo real** | `digital-human` | **$0.01/s** | Metade do lip-sync por foto | Ativo | Localização de apresentadores preservando luz original |
+
+- Tabela ao vivo: [apimodels.app/pt/compare/ai-video-api-pricing](https://apimodels.app/pt/compare/ai-video-api-pricing)
+- Feed JSON público (sem chave): `GET https://apimodels.app/api/v1/reliability`
+- Servidor MCP hospedado para Claude Code / Cursor / Codex: `https://api.apimodels.app/mcp`

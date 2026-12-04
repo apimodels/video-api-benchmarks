@@ -1,0 +1,47 @@
+# 2026年最新：AI 動画生成 API 料金・30日間実測成功率まとめ（Veo 3.1 / Seedance 2.5 / Kling 4.0 / Grok Video）
+
+[![料金・ランキング比較](https://img.shields.io/badge/Live%20Leaderboard-apimodels.app-F5FF60)](https://apimodels.app/compare/ai-video-api-pricing)
+[![30日間成功率 JSON](https://img.shields.io/badge/30d%20Reliability-JSON%20Feed-blue)](https://apimodels.app/api/v1/reliability)
+
+**Veo 3.1・Seedance 2.5 / 2.0・Grok Imagine Video 1.5・Gemini Omni Video・Kling 4.0・Wan 3.0・MiniMax H3・LTX 2.5・Digital Human** など主要 18 モデルの料金、公式定価比の割引率、直近 30 日間の実測成功率、および Python / n8n 実装テンプレートをまとめた公開リポジトリです。
+
+> Languages: [English](./README.md) · [中文](./README.zh-CN.md) · **日本語** · [한국어](./README.ko.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Português](./README.pt.md)
+
+## 1. 2026年 主要動画生成 API 比較ランキング（2026-12-04 確認）
+
+[APIMODELS](https://apimodels.app/unified-api) では、1 つの API キーとプリペイド残高（USD、$10 から・新規 $0.20 試用枠付き）で以下の全モデルを共通エンドポイント `POST https://api.apimodels.app/v1/video/generations` から呼び出せます。失敗したジョブやモデレーション拒否は **$0（課金なし）** です。
+
+| カテゴリ 1 位 | Model ID | APIMODELS 料金 | 公式定価 / 割引率 | 30 日間実測成功率 | 向いている用途 |
+|---|---|---:|---:|---:|---|
+| **公式比割引率 1 位（720p）** | `veo-3.1-fast-hd` | **$0.08 / 本** | $0.80（**-90%**） | 稼働中 | Vertex AI 設定不要で 720p 動画を量産 |
+| **公式比割引率 1 位（1080p）** | `veo-3.1-fast-fhd` | **$0.088 / 本** | $0.96（**-91%**） | 稼働中 | 公式の 1 割未満で 1080p マーケ動画を生成 |
+| **フラッグシップ 1080p + 音声** | `veo-3.1` | **$1.00 / 本** | $3.20（**-69%**） | 稼働中 | 8 秒 1080p ネイティブ音声付き商用カット |
+| **30 日間安定性 1 位（量産）** | `dreamina-seedance-2-0-mini` | **$0.0225/秒〜** | $0.036/秒（**-37.5%**） | **99.9%** | 高い安定性が求められる SNS 動画バッチ |
+| **30 日間安定性 1 位（編集）** | `gemini-omni-flash` | **$0.36〜** | $0.608（**-41%**） | **99.9%** | 安定したマルチモーダル動画生成・編集 |
+| **ネイティブ音声コスパ 1 位** | `grok-imagine-video-1.5` | **$0.03/秒〜**（720p $0.04/秒） | $0.08/秒（**-62.5%**） | 稼働中 | 音声・効果音付きショート動画の大量生成 |
+| **マルチ参照・最長 30 秒** | `seedance-2.5` | **$0.120/秒〜** | 法人審査不要 | **98.8%** | 4〜30 秒、最大 50 素材参照、MOV 出力 |
+| **1080p 参照動画の安定性** | `seedance-2.0` | **$0.075/秒〜** | 法人審査不要 | **99.5%** | 1080p 音声同期 + 複数画像・動画・音声参照 |
+| **シネマティックなカメラ制御** | `kling-4.0` | **$0.157/秒〜** | 公式同額・パック不要 | 稼働中 | 複雑なカメラワークを従量課金で利用 |
+| **最安ドラフト・絵コンテ** | `minimax-h3-lite` | **$0.01/秒〜** | 最安エントリー | 稼働中 | 480P で高速試作し、本番だけ上位モデルへ切替 |
+| **オープンウェイト動画** | `ltx-2.5-fast` / `ltx-2.5-pro` | **$0.081/秒** / **$0.108/秒** | $0.09 / $0.12（**-10%**） | 稼働中 | 音声同期対応の高速オープンウェイト動画 |
+| **実写リップシンク** | `digital-human` | **$0.01/秒** | 画像リップシンクの半額 | 稼働中 | 既存の人物動画に多言語音声を自然同期 |
+
+## 2. 100 本生成した場合の実コスト試算
+
+| 100 本の制作ワークロード | Model ID | APIMODELS 合計 | 公式定価合計 |
+|---|---|---:|---:|
+| 絵コンテ下書き（100 本 × 5 秒 / 480P） | `minimax-h3-lite` | **$5.00** | — |
+| 高速 720p クリップ（100 本） | `veo-3.1-fast-hd` | **$8.00** | $80.00 |
+| ネイティブ音声付きショート動画（100 本 × 5 秒） | `grok-imagine-video-1.5` | **$15.00** | $40.00 |
+| 実写リップシンク動画（100 本 × 15 秒） | `digital-human` | **$15.00** | — |
+| 1080p 8 秒フラッグシップ音声付き（100 本） | `veo-3.1` | **$100.00** | $320.00 |
+
+## 3. 自動フェイルオーバー実測データ（2026-10-26〜2026-11-25）
+
+認証不要の JSON API `GET https://apimodels.app/api/v1/reliability` から毎週自動アーカイブしています：
+- **28 モデル**が 30 日間成功率 **99.9%**（ゼロ失敗も上限 99.9% 表示、契約 SLA は非提供）。
+- 初回エラー後の自動リトライ＋別チャネル切替による救済率は **画像 90.6% / 動画 39.3%**。
+- Claude Code / Cursor / Codex からはホステッド MCP **`https://api.apimodels.app/mcp`**（ブラウザ OAuth 対応）で画像・動画・OCR（`unlimited-ocr-2` $0.001/ページ）・SVG（`unlimited-svg` $0.01/枚）をそのまま呼び出せます。
+
+- 最新のリアルタイム比較表：[apimodels.app/compare/ai-video-api-pricing](https://apimodels.app/compare/ai-video-api-pricing)
+- 30 日間実測成功率ページ：[apimodels.app/reliability](https://apimodels.app/reliability)
