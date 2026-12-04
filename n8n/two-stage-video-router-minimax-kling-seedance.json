@@ -1,0 +1,76 @@
+{
+  "name": "APIMODELS Two-Stage Video Router (MiniMax H3 Lite Draft -> Kling 4.0 / Seedance 2.5 Final)",
+  "nodes": [
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            { "name": "prompt", "value": "Cinematic tracking shot across a coastal cliff highway at golden hour, ocean wind audio" },
+            { "name": "stage", "value": "draft" },
+            { "name": "final_model", "value": "kling-4.0" }
+          ]
+        }
+      },
+      "id": "set-params",
+      "name": "1. Set Prompt & Stage",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apimodels.app/v1/video/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.APIMODELS_API_KEY}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"{{$json.stage === 'draft' ? 'minimax-h3-lite' : $json.final_model}}\",\n  \"prompt\": \"{{$json.prompt}}\"\n}"
+      },
+      "id": "submit-video",
+      "name": "2. Submit Video Job",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": { "amount": 25, "unit": "seconds" },
+      "id": "wait-job",
+      "name": "3. Wait 25s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.apimodels.app/v1/video/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.APIMODELS_API_KEY}}" }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "task_id", "value": "={{$node['2. Submit Video Job'].json.data.taskId}}" }
+          ]
+        }
+      },
+      "id": "poll-result",
+      "name": "4. Poll Result URL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 300]
+    }
+  ],
+  "connections": {
+    "1. Set Prompt & Stage": { "main": [[{ "node": "2. Submit Video Job", "type": "main", "index": 0 }]] },
+    "2. Submit Video Job": { "main": [[{ "node": "3. Wait 25s", "type": "main", "index": 0 }]] },
+    "3. Wait 25s": { "main": [[{ "node": "4. Poll Result URL", "type": "main", "index": 0 }]] }
+  }
+}

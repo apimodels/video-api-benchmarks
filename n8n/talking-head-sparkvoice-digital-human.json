@@ -1,0 +1,64 @@
+{
+  "name": "APIMODELS Talking-Head Pipeline (SparkVoice 1.0 -> Digital Human $0.01/s)",
+  "nodes": [
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            { "name": "script", "value": "Welcome back. Today we compare 18 AI video APIs on real 30-day reliability and per-clip cost." },
+            { "name": "presenter_video_url", "value": "https://example.com/presenter-5s.mp4" }
+          ]
+        }
+      },
+      "id": "input-data",
+      "name": "1. Script & Presenter Video",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apimodels.app/v1/audio/speech",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.APIMODELS_API_KEY}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"sparkvoice-1.0\",\n  \"input\": \"{{$json.script}}\"\n}"
+      },
+      "id": "tts-call",
+      "name": "2. Synthesize Speech (SparkVoice 1.0)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apimodels.app/v1/video/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.APIMODELS_API_KEY}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"digital-human\",\n  \"video_url\": \"{{$node['1. Script & Presenter Video'].json.presenter_video_url}}\",\n  \"audio_url\": \"{{$json.data.audioUrl}}\"\n}"
+      },
+      "id": "lipsync-call",
+      "name": "3. Animate Lip-Sync (Digital Human $0.01/s)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [740, 300]
+    }
+  ],
+  "connections": {
+    "1. Script & Presenter Video": { "main": [[{ "node": "2. Synthesize Speech (SparkVoice 1.0)", "type": "main", "index": 0 }]] },
+    "2. Synthesize Speech (SparkVoice 1.0)": { "main": [[{ "node": "3. Animate Lip-Sync (Digital Human $0.01/s)", "type": "main", "index": 0 }]] }
+  }
+}

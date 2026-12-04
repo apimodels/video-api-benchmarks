@@ -1,0 +1,43 @@
+# 2026 AI 视频生成 API 实测基准、实时比价榜与 n8n 工作流模板
+
+[![实时比价榜](https://img.shields.io/badge/%E5%AE%9E%E6%97%B6%E6%AF%94%E4%BB%B7%E6%A6%9C-apimodels.app-F5FF60)](https://apimodels.app/zh/compare/ai-video-api-pricing)
+[![30天成功率JSON](https://img.shields.io/badge/30%E5%A4%A9%E6%88%90%E5%8A%9F%E7%8E%87-JSON%E6%8E%A5%E5%8F%A3-blue)](https://apimodels.app/api/v1/reliability)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
+可复现的 Python 并行测速/核账脚本、每周自动归档的近 30 天生产成功率 JSON 快照、100 条成片成本测算表，以及 3 套可直接导入的 **n8n** 自动化工作流，覆盖 **Veo 3.1、Seedance 2.5/2.0、Grok Imagine Video 1.5、Gemini Omni Video、可灵 4.0/V3、万相 3.0、MiniMax H3、LTX 2.5 与 Digital Human** 等 18 款主力视频 API。
+
+> 英文版见 **[README.md](./README.md)**  
+> 在线实时比价榜：**[apimodels.app/zh/compare/ai-video-api-pricing](https://apimodels.app/zh/compare/ai-video-api-pricing)**  
+> 免鉴权 30 天实测成功率 JSON：**`GET https://apimodels.app/api/v1/reliability`**
+
+---
+
+## 2026 主力 AI 视频 API 排行榜（2026-12-04 核对）
+
+全部模型在 [APIMODELS](https://apimodels.app/zh/unified-api) 上共用统一异步端点 `POST https://api.apimodels.app/v1/video/generations`、一把 API Key 与一份美元余额（$10 起充，新号送 $0.20 试用，支持支付宝 / Stripe 税号发票 / PayPal / USDT，中国大陆直连，**失败调用一律 $0 扣费**）：
+
+| 榜单奖项 | Model ID | APIMODELS 现价 | 官方参考 / 降幅 | 近 30 天成功率 | 最佳生产场景 |
+|---|---|---:|---:|---:|---|
+| **官方价差总冠军（720p）** | `veo-3.1-fast-hd` | **$0.08 / 条** | $0.80（**低 90%**） | 在线 | 免 Vertex AI 绑卡，高性价比 720p 批量成片 |
+| **官方价差总冠军（1080p）** | `veo-3.1-fast-fhd` | **$0.088 / 条** | $0.96（**低 91%**） | 在线 | 官方价不到一折出 1080p 营销短片 |
+| **旗舰 1080p 带声大片** | `veo-3.1` | **$1.00 / 条** | $3.20（**低 69%**） | 在线 | 8 秒 1080p 带原生音频广告主镜头 |
+| **性价比稳定性冠军** | `dreamina-seedance-2-0-mini` | **$0.0225/秒起** | $0.036/秒（**低 37.5%**） | **99.9%** | 高并发社媒批量出片，30 天 99.9% 稳定交付 |
+| **视频编辑稳定性冠军** | `gemini-omni-flash` | **$0.36 起** | $0.608（**低 41%**） | **99.9%** | 高稳定多模态视频生成与编辑 |
+| **原生音频性价比冠军** | `grok-imagine-video-1.5` | **$0.03/秒起**（720p $0.04/秒） | $0.08/秒（**低 62.5%**） | 在线 | 批量带同步音效与对白的短视频 |
+| **多模态与 30 秒长镜头** | `seedance-2.5` | **$0.120/秒起** | 免企业认证直调 | **98.8%** | 4–30 秒单段成片、50 素材引用、MOV 输出 |
+| **1080p 多参考稳定优选** | `seedance-2.0` | **$0.075/秒起** | 免企业认证直调 | **99.5%** | 1080p 原生音频 + 多图/视频/音频参考 |
+| **电影级运镜表现** | `kling-4.0` | **$0.157/秒起** | 同官方价、免买资源包 | 在线 | 复杂运镜与人物动态，按量付费零门槛 |
+| **最低起步价分镜草稿** | `minimax-h3-lite` | **$0.01/秒起** | 全站最低秒价 | 在线 | 480P 试镜草稿，定稿一行切旗舰模型 |
+| **开源权重可控生成** | `ltx-2.5-fast` / `ltx-2.5-pro` | **$0.081/秒** / **$0.108/秒** | $0.09 / $0.12（**低 10%**） | 在线 | 带同步音频的开源权重视频流水线 |
+| **数字人原片对口型** | `digital-human` | **$0.01/秒** | 单图对口型半价 | 在线 | 真人实拍底片配多语种口播，保留原光影动作 |
+
+---
+
+## 快速运行并行对比脚本
+
+```bash
+export APIMODELS_API_KEY="sk-your-key-here"
+python3 compare_video_apis.py
+```
+
+脚本会并行向 `veo-3.1-fast-hd`、`grok-imagine-video-1.5`、`minimax-h3-lite` 与 `seedance-2.5` 提交同一条提示词，输出各模型耗时、视频地址并通过 `GET /v1/records/{id}` 校验精确实扣美元金额。

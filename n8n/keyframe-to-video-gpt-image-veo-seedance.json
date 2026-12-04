@@ -1,0 +1,89 @@
+{
+  "name": "APIMODELS Keyframe to Video (GPT Image 2.6 + Veo 3.1 / Seedance 2.5)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apimodels.app/v1/images/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.APIMODELS_API_KEY}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"model\": \"gpt-image-2.6-flare\",\n  \"prompt\": \"Minimalist studio product shot of a matte-black insulated tumbler on wet slate, cinematic rim lighting\",\n  \"resolution\": \"1K\"\n}"
+      },
+      "id": "generate-keyframe",
+      "name": "1. Generate Keyframe (GPT Image 2.6)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apimodels.app/v1/video/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.APIMODELS_API_KEY}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"veo-3.1-fast-hd\",\n  \"prompt\": \"Slow 360-degree camera orbit around the studio product, subtle mist drift, crisp ambient sound\",\n  \"image_url\": \"{{$json.data[0].url}}\"\n}"
+      },
+      "id": "create-video",
+      "name": "2. Create Video Job (Veo 3.1 / Seedance 2.5)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": { "amount": 20, "unit": "seconds" },
+      "id": "wait-render",
+      "name": "3. Wait 20s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [940, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.apimodels.app/v1/video/generations",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.APIMODELS_API_KEY}}" }
+          ]
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "task_id", "value": "={{$node['2. Create Video Job (Veo 3.1 / Seedance 2.5)'].json.data.taskId}}" }
+          ]
+        }
+      },
+      "id": "poll-video",
+      "name": "4. Poll Video Result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1180, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "1. Generate Keyframe (GPT Image 2.6)", "type": "main", "index": 0 }]] },
+    "1. Generate Keyframe (GPT Image 2.6)": { "main": [[{ "node": "2. Create Video Job (Veo 3.1 / Seedance 2.5)", "type": "main", "index": 0 }]] },
+    "2. Create Video Job (Veo 3.1 / Seedance 2.5)": { "main": [[{ "node": "3. Wait 20s", "type": "main", "index": 0 }]] },
+    "3. Wait 20s": { "main": [[{ "node": "4. Poll Video Result", "type": "main", "index": 0 }]] }
+  }
+}

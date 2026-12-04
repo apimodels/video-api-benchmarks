@@ -1,0 +1,27 @@
+name: Sync 30-Day AI API Reliability Snapshot
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch public reliability JSON
+        run: |
+          mkdir -p snapshots
+          DATE=$(date -u +%Y-%m-%d)
+          curl -fsSL https://apimodels.app/api/v1/reliability -o "snapshots/${DATE}.json"
+          cp "snapshots/${DATE}.json" snapshots/latest.json
+      - name: Commit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add snapshots/
+          git diff --cached --quiet || git commit -m "data: sync 30-day reliability snapshot $(date -u +%Y-%m-%d)"
+          git push
