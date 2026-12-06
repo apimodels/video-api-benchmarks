@@ -1,6 +1,7 @@
 # Seedance 2.5 vs Kling 4.0 vs Grok Imagine Video 1.5 API Benchmark & Routing Guide (2026)
 
 > Canonical full guide with side-by-side visual tests: **[apimodels.app/blog/grok-imagine-vs-seedance-vs-kling](https://apimodels.app/blog/grok-imagine-vs-seedance-vs-kling)**  
+> Official 2-minute YouTube video benchmark (`@apimodels`): **[youtube.com/watch?v=BbPcOLibfnI](https://www.youtube.com/watch?v=BbPcOLibfnI)**  
 > Live pricing & 30-day measured reliability leaderboard: **[apimodels.app/compare/ai-video-api-pricing](https://apimodels.app/compare/ai-video-api-pricing)**
 
 ## TL;DR — How to Choose Across the 7 Tiers (Checked 2026-12-06)
