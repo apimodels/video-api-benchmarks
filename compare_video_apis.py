@@ -11,10 +11,12 @@ if not KEY:
 HEADERS = {"Authorization": f"Bearer {KEY}"}
 PROMPT = "A handcrafted ceramic teacup steaming on a rain-streaked wooden windowsill at dusk, gentle rain ambience"
 MODELS = [
-    "veo-3.1-fast-hd",
+    "grok-imagine-video-1.5-lite",
     "grok-imagine-video-1.5",
-    "minimax-h3-lite",
+    "kling-4.0-flash",
     "seedance-2.5",
+    "veo-3.1-fast-hd",
+    "minimax-h3-lite",
 ]
 
 

@@ -12,7 +12,7 @@ Reproducible benchmark scripts, weekly archived 30-day production reliability sn
 
 ---
 
-## 2026 AI Video API Master Leaderboard (checked 2026-12-04)
+## 2026 AI Video API Master Leaderboard (checked 2026-12-06)
 
 All models below run behind one API key and one prepaid USD balance (from $10, $0.20 trial credit) on [APIMODELS](https://apimodels.app/unified-api), with automatic multi-channel failover on popular models and **$0 billing on failed jobs**.
 
@@ -21,12 +21,14 @@ All models below run behind one API key and one prepaid USD balance (from $10, $
 | **#1 Official Savings (720p)** | `veo-3.1-fast-hd` | **$0.08 / clip** | $0.80 (**-90%**) | Live | High-volume 720p clips with zero Vertex AI setup |
 | **#1 Official Savings (1080p)** | `veo-3.1-fast-fhd` | **$0.088 / clip** | $0.96 (**-91%**) | Live | 1080p marketing videos at <10% of official list |
 | **#1 Flagship 1080p + Audio** | `veo-3.1` | **$1.00 / clip** | $3.20 (**-69%**) | Live | 8-second 1080p hero commercial shots with audio |
+| **#1 High-Speed Synced Audio** | `grok-imagine-video-1.5-lite` | **$0.01/s+** (720p $0.015/s) | $0.02/s (**-50% to -64%**) | Live | ~12s turnaround 1–15s drafts & single start-frame clips |
+| **#1 Multi-Image Audio Value** | `grok-imagine-video-1.5` | **$0.03/s+** (720p $0.04/s) | $0.08/s (**-62% to -71%**) | Live | Up to 7 reference images ($0 img fee) + synced dialogue/SFX |
 | **#1 99.9% Reliability (Budget)** | `dreamina-seedance-2-0-mini` | **$0.0225/s+** | $0.036/s (**-37.5%**) | **99.9%** | High-throughput social clips needing 99.9% stability |
 | **#1 99.9% Reliability (Editing)** | `gemini-omni-flash` | **$0.36+** | $0.608 (**-41%**) | **99.9%** | Reliable multimodal video generation & editing |
-| **#1 Native Audio Value** | `grok-imagine-video-1.5` | **$0.03/s+** (720p $0.04/s) | $0.08/s (**-62.5%**) | Live | Synchronized dialogue & SFX short-form batches |
-| **#1 Multimodal & 30s Clips** | `seedance-2.5` | **$0.120/s+** | Global direct access | **98.8%** | 4–30s shots, up to 50 reference assets, MOV output |
+| **#1 30s Flat-Rate Narrative** | `seedance-2.5-lite` | **$2.50 / clip** (15s/30s 720p) | **-69%** vs 30s std ($8.10) | Live | 30s 720p takes with up to 9 reference images ($0.083/s) |
+| **#1 Multimodal 50-Asset & 1080p** | `seedance-2.5` | **$0.120/s+** (1080p $0.669/s) | Global no-KYB access | **98.8%** | 4–30s shots, 50 reference assets, video edit/extend, MOV |
 | **#1 1080p Multi-Ref Stability** | `seedance-2.0` | **$0.075/s+** | Global direct access | **99.5%** | 1080p multi-reference clips with native audio |
-| **#1 Cinematic Motion** | `kling-4.0` | **$0.157/s+** | Matches list, no packs | Live | Complex camera paths without prepaid credit packs |
+| **#1 Keyframe & `@subject` Control** | `kling-4.0` / `kling-4.0-flash` | **$0.157/s+** / **$0.094/s** | Matches list, no packs | Live | Start-middle-end keyframes & named `@subject`/`@voice` |
 | **#1 Drafts & Storyboards** | `minimax-h3-lite` | **$0.01/s+** | Lowest entry tier | Live | 480P fast drafts before upgrading final renders |
 | **#1 Open-Weight Synced Audio** | `ltx-2.5-fast` / `ltx-2.5-pro` | **$0.081/s** / **$0.108/s** | $0.09 / $0.12 (**-10%**) | Live | Fast open-weight video pipelines |
 | **#1 Talking-Head Lip-Sync** | `digital-human` | **$0.01/s** | Half image lip-sync | Live | Multi-language lip-sync over real presenter footage |
@@ -37,11 +39,13 @@ All models below run behind one API key and one prepaid USD balance (from $10, $
 
 | 100-Clip Production Workload | Model ID | APIMODELS Total | Official List Total |
 |---|---|---:|---:|
+| 100 × 4s synced-audio social drafts (480p) | `grok-imagine-video-1.5-lite` | **$4.00** | $8.00 |
 | 100 × 5s storyboard drafts (480P) | `minimax-h3-lite` | **$5.00** | — |
 | 100 × fast 720p clips | `veo-3.1-fast-hd` | **$8.00** | $80.00 |
-| 100 × 5s clips with native audio | `grok-imagine-video-1.5` | **$15.00** | $40.00 |
-| 100 × 15s talking-head localizations | `digital-human` | **$15.00** | — |
+| 100 × 5s clips with native audio (480p / 720p) | `grok-imagine-video-1.5` | **$15.00 / $20.00** | $40.00 / $70.00 |
+| 100 × 5s keyframe-controlled 720p clips | `kling-4.0-flash` | **$47.00** | $47.00 (no monthly sub) |
 | 100 × 8s 1080p flagship clips w/ audio | `veo-3.1` | **$100.00** | $320.00 |
+| 100 × 30s 720p narrative scenes (<=9 refs) | `seedance-2.5-lite` | **$250.00** | $810.00 (vs std 2.5) |
 
 ---
 
@@ -59,9 +63,10 @@ Every week, [`.github/workflows/sync-reliability.yml`](./.github/workflows/sync-
 
 | Path | Description |
 |---|---|
-| [`compare_video_apis.py`](./compare_video_apis.py) | Parallel benchmark runner comparing Veo 3.1, Seedance 2.5, Grok Video 1.5, and MiniMax H3 Lite latency & settled USD cost |
+| [`compare_video_apis.py`](./compare_video_apis.py) | Parallel benchmark runner comparing Seedance 2.5, Kling 4.0 Flash, Grok Video 1.5 / 1.5 Lite, Veo 3.1, and MiniMax H3 Lite latency & settled USD cost |
+| [`guides/seedance-2-5-vs-kling-4-0-vs-grok-video-1-5.md`](./guides/seedance-2-5-vs-kling-4-0-vs-grok-video-1-5.md) | 2026 7-tier deep dive across Seedance 2.5 ($2.50 30s Lite, 50 refs, 1080p), Kling 4.0 (start-middle-end keyframes), and Grok Video 1.5 ($0.01/s Lite) |
 | [`n8n/`](./n8n) | 3 importable n8n workflows: Keyframe→Video (`GPT Image 2.6 + Veo/Seedance`), Two-Stage Draft→Final Router, and Talking-Head (`SparkVoice 1.0 + Digital Human`) |
-| [`guides/`](./guides) | Deep technical guides covering Veo 3.1, Grok Video 1.5 & Gemini Omni, Two-Stage Video Routing, Talking-Head TTS/Lip-Sync, and 30-Day Failover Analysis |
+| [`guides/`](./guides) | Deep technical guides covering Veo 3.1, Grok Video 1.5 & Gemini Omni, Seedance 2.5 vs Kling 4.0 vs Grok 1.5, and Talking-Head TTS/Lip-Sync |
 | [`snapshots/`](./snapshots) | Archived JSON snapshots from `GET https://apimodels.app/api/v1/reliability` |
 
 ---
