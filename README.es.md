@@ -20,7 +20,7 @@ Todos los modelos comparten `POST https://api.apimodels.app/v1/video/generations
 | **#1 Fiabilidad 99.9% (edición)** | `gemini-omni-flash` | **desde $0.36** | $0.608 (**-41%**) | **99.9%** | Edición y generación multimodal estable |
 | **#1 Audio nativo económico** | `grok-imagine-video-1.5` | **desde $0.03/s** (720p $0.04/s) | $0.08/s (**-62.5%**) | Activo | Lotes cortos con diálogos y efectos sincronizados |
 | **#1 Multirreferencia y 30s** | `seedance-2.5` | **desde $0.120/s** | Acceso global directo | **98.8%** | 4–30s, hasta 50 activos de referencia, salida MOV |
-| **#1 Borradores rápidos** | `minimax-h3-lite` | **desde $0.01/s** | Tarifa más baja | Activo | Storyboards 480P antes de subir a Kling 4.0 / Seedance |
+| **#1 Valor multimodal (9 fotos + 3 audios)** | `minimax-h3-lite` | **$0.01/s** (480P) · **$0.02/s** (768P) | $0.025 / $0.04 (**-50% a -60%**) | Activo | 1–15 s con audio nativo, 9 imágenes y 3 audios gratis (lip-sync/música) |
 | **#1 Lip-sync en video real** | `digital-human` | **$0.01/s** | Mitad que por imagen | Activo | Localización de presentadores conservando luz original |
 
 - Tabla en vivo: [apimodels.app/es/compare/ai-video-api-pricing](https://apimodels.app/es/compare/ai-video-api-pricing)

@@ -12,7 +12,7 @@ Reproducible benchmark scripts, weekly archived 30-day production reliability sn
 
 ---
 
-## 2026 AI Video API Master Leaderboard (checked 2026-12-06)
+## 2026 AI Video API Master Leaderboard (checked 2026-12-08)
 
 All models below run behind one API key and one prepaid USD balance (from $10, $0.20 trial credit) on [APIMODELS](https://apimodels.app/unified-api), with automatic multi-channel failover on popular models and **$0 billing on failed jobs**.
 
@@ -29,7 +29,7 @@ All models below run behind one API key and one prepaid USD balance (from $10, $
 | **#1 Multimodal 50-Asset & 1080p** | `seedance-2.5` | **$0.120/s+** (1080p $0.669/s) | Global no-KYB access | **98.8%** | 4–30s shots, 50 reference assets, video edit/extend, MOV |
 | **#1 1080p Multi-Ref Stability** | `seedance-2.0` | **$0.075/s+** | Global direct access | **99.5%** | 1080p multi-reference clips with native audio |
 | **#1 Keyframe & `@subject` Control** | `kling-4.0` / `kling-4.0-flash` | **$0.157/s+** / **$0.094/s** | Matches list, no packs | Live | Start-middle-end keyframes & named `@subject`/`@voice` |
-| **#1 Drafts & Storyboards** | `minimax-h3-lite` | **$0.01/s+** | Lowest entry tier | Live | 480P fast drafts before upgrading final renders |
+| **#1 Multimodal Value (9 Refs + Audio)** | `minimax-h3-lite` | **$0.01/s** (480P) · **$0.02/s** (768P) | $0.025 / $0.04 (**-50% to -60%**) | Live (6,290+ clips/30d) | 1–15s synced audio, 9 free ref images + 3 free audio (lip-sync/music), 9:16 social & animation |
 | **#1 Open-Weight Synced Audio** | `ltx-2.5-fast` / `ltx-2.5-pro` | **$0.081/s** / **$0.108/s** | $0.09 / $0.12 (**-10%**) | Live | Fast open-weight video pipelines |
 | **#1 Talking-Head Lip-Sync** | `digital-human` | **$0.01/s** | Half image lip-sync | Live | Multi-language lip-sync over real presenter footage |
 
@@ -40,7 +40,8 @@ All models below run behind one API key and one prepaid USD balance (from $10, $
 | 100-Clip Production Workload | Model ID | APIMODELS Total | Official List Total |
 |---|---|---:|---:|
 | 100 × 4s synced-audio social drafts (480p) | `grok-imagine-video-1.5-lite` | **$4.00** | $8.00 |
-| 100 × 5s storyboard drafts (480P) | `minimax-h3-lite` | **$5.00** | — |
+| 100 × 5s multimodal synced-audio clips (480P) | `minimax-h3-lite` | **$5.00** | $12.50 |
+| 100 × 10s 768P character-lock / lip-sync clips | `minimax-h3-lite` | **$20.00** | $40.00 |
 | 100 × fast 720p clips | `veo-3.1-fast-hd` | **$8.00** | $80.00 |
 | 100 × 5s clips with native audio (480p / 720p) | `grok-imagine-video-1.5` | **$15.00 / $20.00** | $40.00 / $70.00 |
 | 100 × 5s keyframe-controlled 720p clips | `kling-4.0-flash` | **$47.00** | $47.00 (no monthly sub) |
