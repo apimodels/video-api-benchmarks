@@ -12,12 +12,13 @@ Reproducible benchmark scripts, weekly archived 30-day production reliability sn
 
 ---
 
-## 2026 AI Video API Master Leaderboard (checked 2026-12-08)
+## 2026 AI Video API Master Leaderboard (checked 2026-12-11)
 
-All models below run behind one API key and one prepaid USD balance (from $10, $0.20 trial credit) on [APIMODELS](https://apimodels.app/unified-api), with automatic multi-channel failover on popular models and **$0 billing on failed jobs**.
+All models below run on one prepaid USD balance (from $10, $0.20 trial credit) across browser Playgrounds, [Creator MCP Studio (`apimodels.app/mcp`)](https://apimodels.app/mcp), zero-VRAM ComfyUI nodes, and one unified API key on [APIMODELS](https://apimodels.app), with automatic multi-channel failover on popular models and **$0 billing on failed jobs**.
 
 | Category Winner | Model ID | APIMODELS Price | Official Reference / Savings | 30-Day Measured Rate | Primary Use Case |
 |---|---|---:|---:|---:|---|
+| **#1 45s Single-Pass & 70-Ref Cinema** | `happywan` / `happywan-prime` | **$0.045/s+** (10% off -> Dec 14; GA $0.05/s+) | $0.05 / $0.10 / $0.20 (**10% off official**, **-62% to -73%** vs Seedance 2.5) | Live (GA) | Alibaba Wan 4.0: 2–45s native audio, 70 refs (50 img+10 vid+10 aud) & 1080P video edit/extend |
 | **#1 Official Savings (720p)** | `veo-3.1-fast-hd` | **$0.08 / clip** | $0.80 (**-90%**) | Live | High-volume 720p clips with zero Vertex AI setup |
 | **#1 Official Savings (1080p)** | `veo-3.1-fast-fhd` | **$0.088 / clip** | $0.96 (**-91%**) | Live | 1080p marketing videos at <10% of official list |
 | **#1 Flagship 1080p + Audio** | `veo-3.1` | **$1.00 / clip** | $3.20 (**-69%**) | Live | 8-second 1080p hero commercial shots with audio |
