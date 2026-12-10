@@ -35,3 +35,11 @@
 - Хостинг MCP для Claude Code / Cursor / Codex: `https://api.apimodels.app/mcp`.
 
 Живая таблица цен: [apimodels.app/compare/ai-video-api-pricing](https://apimodels.app/compare/ai-video-api-pricing) · Страница надёжности: [apimodels.app/reliability](https://apimodels.app/reliability)
+
+## Линейка из 25 моделей Kling Pay-As-You-Go и 7 Open-Source видео-пайплайнов (Дек 2026)
+
+Используйте **Kling 4.0** (`$0.157/с`+), **Kling 4.0 Flash** (`$0.094/с`), **Motion Control** (`$0.06–$0.15/с`), **Lip Sync** (`$0.067/5с`) и **5-минутные говорящие аватары** (`$0.054/с`+) с несгораемым балансом от `$10`:
+
+- Калькулятор стоимости: [apimodels.github.io/kling-4-0-studio-benchmarks](https://apimodels.github.io/kling-4-0-studio-benchmarks/) · [Цены Kling](https://apimodels.app/access/kling-api-pricing)
+- Playgrounds: [Kling 4.0](https://apimodels.app/ru/models/kling-4.0) · [Motion Control](https://apimodels.app/ru/models/kling-motion-control) · [Lip Sync](https://apimodels.app/ru/models/kling-lip-sync) · [Avatar](https://apimodels.app/ru/models/kling-avatar)
+- Open-Source интеграции: [Open WebUI](https://github.com/apimodels/openwebui-kling-video) · [MoneyPrinterTurbo](https://github.com/apimodels/moneyprinterturbo-kling) · [Toonflow](https://github.com/apimodels/toonflow-kling-provider) · [Remotion](https://github.com/apimodels/remotion-kling-starter) · [Activepieces](https://github.com/apimodels/activepieces-piece-kling) · [SillyTavern](https://github.com/apimodels/SillyTavern-Kling-Avatar)

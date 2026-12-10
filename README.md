@@ -85,3 +85,13 @@ Point any MCP client at **`https://api.apimodels.app/mcp`** (browser OAuth, zero
 
 ## When to Go Direct to the Vendor
 Choose Google Cloud / Vertex AI, BytePlus, Kling AI, or xAI directly if your organization legally requires a direct vendor enterprise DPA, zero-data-retention (ZDR) contract, or a signed contractual SLA.
+
+---
+
+## Kling 25-Model Suite & 7 Open-Source Batch Video Pipelines (New — Dec 2026)
+
+Use **Kling 4.0** (`$0.157/s` 720p · `$0.235/s` 1080p), **Kling 4.0 Flash** (`$0.094/s`), **Motion Control** (`$0.06–$0.15/s`), **Lip Sync** (`$0.067/5s`, `$0` face detection), and **5-Minute Talking Avatars** (`$0.054/s` Std · `$0.11/s` Pro) without monthly 31-day credit expiry or `$500` enterprise packs:
+
+- **Interactive Credit-Expiry vs Pay-As-You-Go Calculator:** [apimodels.github.io/kling-4-0-studio-benchmarks](https://apimodels.github.io/kling-4-0-studio-benchmarks/) · [Pricing Hub](https://apimodels.app/access/kling-api-pricing) · [No-Subscription Guide](https://apimodels.app/blog/use-kling-without-subscription-pay-as-you-go)
+- **Zero-Code Playgrounds:** [Kling 4.0](https://apimodels.app/models/kling-4.0) · [Motion Control](https://apimodels.app/models/kling-motion-control) · [Lip Sync](https://apimodels.app/models/kling-lip-sync) · [5-Min Avatar](https://apimodels.app/models/kling-avatar)
+- **Open-Source Batch Integrations:** [Open WebUI Pipe](https://github.com/apimodels/openwebui-kling-video) ([guide](https://apimodels.app/blog/open-webui-kling-4-0-video-generation-setup)) · [MoneyPrinterTurbo AI B-Roll](https://github.com/apimodels/moneyprinterturbo-kling) ([PR #1902](https://github.com/harry0703/MoneyPrinterTurbo/pull/1902), [guide](https://apimodels.app/blog/moneyprinterturbo-kling-ai-faceless-shorts-pipeline)) · [Toonflow 60-Ep Short Drama](https://github.com/apimodels/toonflow-kling-provider) ([guide](https://apimodels.app/blog/ai-short-drama-kling-4-0-toonflow-storyboard-guide)) · [Vercel AI SDK + Remotion](https://github.com/apimodels/remotion-kling-starter) ([guide](https://apimodels.app/blog/vercel-ai-sdk-remotion-kling-4-0-video-pipeline)) · [Activepieces & Dify Shopify](https://github.com/apimodels/activepieces-piece-kling) ([guide](https://apimodels.app/blog/automate-shopify-product-videos-kling-activepieces-dify)) · [SillyTavern Talking Avatar](https://github.com/apimodels/SillyTavern-Kling-Avatar) ([guide](https://apimodels.app/blog/sillytavern-talking-video-avatar-kling-extension-guide))

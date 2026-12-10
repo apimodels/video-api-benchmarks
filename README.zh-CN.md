@@ -42,3 +42,11 @@ python3 compare_video_apis.py
 ```
 
 脚本会并行向 `veo-3.1-fast-hd`、`grok-imagine-video-1.5`、`minimax-h3-lite` 与 `seedance-2.5` 提交同一条提示词，输出各模型耗时、视频地址并通过 `GET /v1/records/{id}` 校验精确实扣美元金额。
+
+## Kling 全系 25 模型按量计费与 7 大开源批量视频工作流（2026-12 更新）
+
+免除月付订阅 31 天积分清零与企业 API `$500` 资源包门槛，一个永不过期余额（`$10` 起充，失败 `$0.00`）直连 **Kling 4.0**（`$0.157/秒`起）、**Kling 4.0 Flash**（`$0.094/秒`）、**动作控制**（`$0.06–$0.15/秒`）、**对口型 Lip Sync**（`$0.067/5秒`）与 **5 分钟说话数字人**（`$0.054/秒`起）：
+
+- 交互式成本计算器：[apimodels.github.io/kling-4-0-studio-benchmarks](https://apimodels.github.io/kling-4-0-studio-benchmarks/) · [Kling 全系定价页](https://apimodels.app/zh/access/kling-api-pricing)
+- 零代码在线工作台：[Kling 4.0](https://apimodels.app/zh/models/kling-4.0) · [动作控制](https://apimodels.app/zh/models/kling-motion-control) · [对口型](https://apimodels.app/zh/models/kling-lip-sync) · [5分钟数字人](https://apimodels.app/zh/models/kling-avatar)
+- 开源批量集成：[Open WebUI](https://github.com/apimodels/openwebui-kling-video) · [MoneyPrinterTurbo](https://github.com/apimodels/moneyprinterturbo-kling) · [Toonflow 60集漫剧](https://github.com/apimodels/toonflow-kling-provider) · [Remotion + Vercel AI SDK](https://github.com/apimodels/remotion-kling-starter) · [Activepieces 电商自动化](https://github.com/apimodels/activepieces-piece-kling) · [SillyTavern 视频角色卡](https://github.com/apimodels/SillyTavern-Kling-Avatar)

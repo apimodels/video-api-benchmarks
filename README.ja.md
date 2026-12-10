@@ -46,3 +46,11 @@
 
 - 最新のリアルタイム比較表：[apimodels.app/compare/ai-video-api-pricing](https://apimodels.app/compare/ai-video-api-pricing)
 - 30 日間実測成功率ページ：[apimodels.app/reliability](https://apimodels.app/reliability)
+
+## Kling 全25モデル従量課金＆7大オープンソース大量動画連携（2026年12月更新）
+
+月額サブスクの31日クレジット失効や `$500` リソースパックなしで、**Kling 4.0**（`$0.157/秒`〜）、**Kling 4.0 Flash**（`$0.094/秒`）、**モーションコントロール**（`$0.06〜$0.15/秒`）、**リップシンク**（`$0.067/5秒`・顔検出 `$0`）、**最大5分AIアバター**（`$0.054/秒`〜）を利用可能：
+
+- 料金シミュレーター：[apimodels.github.io/kling-4-0-studio-benchmarks](https://apimodels.github.io/kling-4-0-studio-benchmarks/) ・ [Kling料金ハブ](https://apimodels.app/access/kling-api-pricing)
+- ブラウザ Playground：[Kling 4.0](https://apimodels.app/ja/models/kling-4.0) ・ [モーションコントロール](https://apimodels.app/ja/models/kling-motion-control) ・ [リップシンク](https://apimodels.app/ja/models/kling-lip-sync) ・ [5分AIアバター](https://apimodels.app/ja/models/kling-avatar)
+- オープンソース連携：[Open WebUI](https://github.com/apimodels/openwebui-kling-video) ・ [MoneyPrinterTurbo](https://github.com/apimodels/moneyprinterturbo-kling) ・ [Toonflowショートドラマ](https://github.com/apimodels/toonflow-kling-provider) ・ [Remotion + Vercel AI SDK](https://github.com/apimodels/remotion-kling-starter) ・ [Activepieces Shopify](https://github.com/apimodels/activepieces-piece-kling) ・ [SillyTavern](https://github.com/apimodels/SillyTavern-Kling-Avatar)

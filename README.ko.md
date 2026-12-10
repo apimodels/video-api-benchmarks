@@ -40,3 +40,11 @@
 - 실시간 가격 비교표: [apimodels.app/compare/ai-video-api-pricing](https://apimodels.app/compare/ai-video-api-pricing)
 - 공개 30일 성공률 JSON(인증 불필요): `GET https://apimodels.app/api/v1/reliability`
 - Claude Code / Cursor / Codex용 호스티드 MCP: `https://api.apimodels.app/mcp`
+
+## Kling 25종 모델 종량제 & 7대 오픈소스 대량 영상 파이프라인 (2026.12 업데이트)
+
+월간 구독 31일 크레딧 소멸이나 `$500` 엔터프라이즈 팩 없이 **Kling 4.0**(`$0.157/s`+), **Kling 4.0 Flash**(`$0.094/s`), **모션 컨트롤**(`$0.06~$0.15/s`), **립싱크**(`$0.067/5s`), **5분 토킹 아바타**(`$0.054/s`+)를 영구 잔액(`$10` 충전)으로 바로 사용할 수 있습니다:
+
+- 요금 계산기: [apimodels.github.io/kling-4-0-studio-benchmarks](https://apimodels.github.io/kling-4-0-studio-benchmarks/) · [Kling 가격 허브](https://apimodels.app/access/kling-api-pricing)
+- 브라우저 Playground: [Kling 4.0](https://apimodels.app/ko/models/kling-4.0) · [모션 컨트롤](https://apimodels.app/ko/models/kling-motion-control) · [립싱크](https://apimodels.app/ko/models/kling-lip-sync) · [5분 아바타](https://apimodels.app/ko/models/kling-avatar)
+- 오픈소스 연동: [Open WebUI](https://github.com/apimodels/openwebui-kling-video) · [MoneyPrinterTurbo](https://github.com/apimodels/moneyprinterturbo-kling) · [Toonflow 숏드라마](https://github.com/apimodels/toonflow-kling-provider) · [Remotion + Vercel AI SDK](https://github.com/apimodels/remotion-kling-starter) · [Activepieces](https://github.com/apimodels/activepieces-piece-kling) · [SillyTavern](https://github.com/apimodels/SillyTavern-Kling-Avatar)

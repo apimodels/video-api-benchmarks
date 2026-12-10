@@ -27,3 +27,11 @@ Todos os modelos usam `POST https://api.apimodels.app/v1/video/generations` na [
 - Tabela ao vivo: [apimodels.app/pt/compare/ai-video-api-pricing](https://apimodels.app/pt/compare/ai-video-api-pricing)
 - Feed JSON público (sem chave): `GET https://apimodels.app/api/v1/reliability`
 - Servidor MCP hospedado para Claude Code / Cursor / Codex: `https://api.apimodels.app/mcp`
+
+## Suíte Kling (25 Modelos Pay-As-You-Go) e 7 Pipelines Open-Source (Dez 2026)
+
+Use **Kling 4.0** (`$0.157/s`+), **Kling 4.0 Flash** (`$0.094/s`), **Motion Control** (`$0.06–$0.15/s`), **Lip Sync** (`$0.067/5s`, `$0` detecção facial) e **Avatar Falante de 5 Minutos** (`$0.054/s`+) sem expiração mensal de créditos e sem pacote corporativo de `$500`:
+
+- Calculadora interativa: [apimodels.github.io/kling-4-0-studio-benchmarks](https://apimodels.github.io/kling-4-0-studio-benchmarks/) · [Hub de Preços Kling](https://apimodels.app/access/kling-api-pricing)
+- Playgrounds: [Kling 4.0](https://apimodels.app/pt/models/kling-4.0) · [Motion Control](https://apimodels.app/pt/models/kling-motion-control) · [Lip Sync](https://apimodels.app/pt/models/kling-lip-sync) · [Avatar 5 Min](https://apimodels.app/pt/models/kling-avatar)
+- Repositórios Open-Source: [Open WebUI](https://github.com/apimodels/openwebui-kling-video) · [MoneyPrinterTurbo](https://github.com/apimodels/moneyprinterturbo-kling) · [Toonflow](https://github.com/apimodels/toonflow-kling-provider) · [Remotion](https://github.com/apimodels/remotion-kling-starter) · [Activepieces](https://github.com/apimodels/activepieces-piece-kling) · [SillyTavern](https://github.com/apimodels/SillyTavern-Kling-Avatar)
