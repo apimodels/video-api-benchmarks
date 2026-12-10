@@ -13,6 +13,7 @@ Todos los modelos comparten `POST https://api.apimodels.app/v1/video/generations
 
 | Ganador por categoría | Model ID | Precio APIMODELS | Precio oficial / ahorro | Éxito medido (30d) | Mejor caso de uso |
 |---|---|---:|---:|---:|---|
+| **#1 45s continuo y 70 refs** | `happywan` / `happywan-prime` | **desde $0.045/s** (10% dto. -> 14 dic; GA $0.05/s) | $0.05/$0.10/$0.20 (**-10% oficial**, **-62% a -73%** vs Seedance 2.5) | GA activo | Alibaba Wan 4.0: 2–45s con audio, 70 referencias y edición 1080P (Playground web y Creator MCP `/mcp`) |
 | **#1 Ahorro oficial (720p)** | `veo-3.1-fast-hd` | **$0.08 / clip** | $0.80 (**-90%**) | Activo | Clips 720p sin configurar Vertex AI |
 | **#1 Ahorro oficial (1080p)** | `veo-3.1-fast-fhd` | **$0.088 / clip** | $0.96 (**-91%**) | Activo | Video 1080p a menos del 10% del precio oficial |
 | **#1 1080p 8s con audio** | `veo-3.1` | **$1.00 / clip** | $3.20 (**-69%**) | Activo | Tomas comerciales 1080p con audio nativo |
