@@ -19,6 +19,7 @@ All models below run on one prepaid USD balance (from $10, $0.20 trial credit) a
 | Category Winner | Model ID | APIMODELS Price | Official Reference / Savings | 30-Day Measured Rate | Primary Use Case |
 |---|---|---:|---:|---:|---|
 | **#1 45s Single-Pass & 70-Ref Cinema** | `happywan` / `happywan-prime` | **$0.045/s+** (10% off -> Dec 14; GA $0.05/s+) | $0.05 / $0.10 / $0.20 (**10% off official**, **-62% to -73%** vs Seedance 2.5) | Live (GA) | Alibaba Wan 4.0: 2–45s native audio, 70 refs (50 img+10 vid+10 aud) & 1080P video edit/extend |
+| **#1 720p 4-Ref Character Dialogue Value** | `muse-video` | **$0.037/s** (4→5s = $0.0296/s) | Self-serve API / MCP (no Meta account) | **94.5%** (2,768 calls) | Meta Muse Video: 720p 4–20s (16:9/9:16), native English dialogue/music + 1–4 character refs ($0 surcharge) · [205 prompts](https://github.com/apimodels/muse-video-prompts) |
 | **#1 Official Savings (720p)** | `veo-3.1-fast-hd` | **$0.08 / clip** | $0.80 (**-90%**) | Live | High-volume 720p clips with zero Vertex AI setup |
 | **#1 Official Savings (1080p)** | `veo-3.1-fast-fhd` | **$0.088 / clip** | $0.96 (**-91%**) | Live | 1080p marketing videos at <10% of official list |
 | **#1 Flagship 1080p + Audio** | `veo-3.1` | **$1.00 / clip** | $3.20 (**-69%**) | Live | 8-second 1080p hero commercial shots with audio |
@@ -45,6 +46,7 @@ All models below run on one prepaid USD balance (from $10, $0.20 trial credit) a
 | 100 × 10s 768P character-lock / lip-sync clips | `minimax-h3-lite` | **$20.00** | $40.00 |
 | 100 × fast 720p clips | `veo-3.1-fast-hd` | **$8.00** | $80.00 |
 | 100 × 5s clips with native audio (480p / 720p) | `grok-imagine-video-1.5` | **$15.00 / $20.00** | $40.00 / $70.00 |
+| 100 × 10s 720p 4-ref character-locked talking clips | `muse-video` | **$37.00** | — (no public Meta API) |
 | 100 × 5s keyframe-controlled 720p clips | `kling-4.0-flash` | **$47.00** | $47.00 (no monthly sub) |
 | 100 × 8s 1080p flagship clips w/ audio | `veo-3.1` | **$100.00** | $320.00 |
 | 100 × 30s 720p narrative scenes (<=9 refs) | `seedance-2.5-lite` | **$250.00** | $810.00 (vs std 2.5) |
