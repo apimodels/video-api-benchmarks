@@ -12,13 +12,14 @@ Reproducible benchmark scripts, weekly archived 30-day production reliability sn
 
 ---
 
-## 2026 AI Video API Master Leaderboard (checked 2026-12-11)
+## 2026 AI Video API Master Leaderboard (checked 2026-12-15)
 
 All models below run on one prepaid USD balance (from $10, $0.20 trial credit) across browser Playgrounds, [Creator MCP Studio (`apimodels.app/mcp`)](https://apimodels.app/mcp), zero-VRAM ComfyUI nodes, and one unified API key on [APIMODELS](https://apimodels.app), with automatic multi-channel failover on popular models and **$0 billing on failed jobs**.
 
 | Category Winner | Model ID | APIMODELS Price | Official Reference / Savings | 30-Day Measured Rate | Primary Use Case |
 |---|---|---:|---:|---:|---|
-| **#1 45s Single-Pass & 70-Ref Cinema** | `happywan` / `happywan-prime` | **$0.045/s+** (10% off -> Dec 14; GA $0.05/s+) | $0.05 / $0.10 / $0.20 (**10% off official**, **-62% to -73%** vs Seedance 2.5) | Live (GA) | Alibaba Wan 4.0: 2–45s native audio, 70 refs (50 img+10 vid+10 aud) & 1080P video edit/extend |
+| **#1 45s Sample-to-1080p Cinema Pipeline** | `kling-4.5-preview` | **$0.065/s** (480p Sample) · **$0.25/s** (1080p) | **-64% multi-take spend** via 14d `draft_task_id` | Live (`ffprobe` 51s 1080p upgrade) | Kuaishou Kling 4.5 Preview: 3–45s or `auto`, 52k-char scripts, 360° glossy product unboxing, solo `last_frame_url` · [Benchmark](./guides/kling-4-5-preview-45s-draft-to-1080p.md) |
+| **#1 45s Single-Pass & 70-Ref Cinema** | `happywan` / `happywan-prime` | **$0.05/s+** (480p $0.05 · 720p $0.10 · 1080p $0.20) | **-62% to -70%** vs Seedance 2.5 | Live (GA) | Alibaba Wan 4.0: 2–45s native audio, 70 refs (50 img+10 vid+10 aud) & 1080P video edit/extend |
 | **#1 720p 4-Ref Character Dialogue Value** | `muse-video` | **$0.037/s** (4→5s = $0.0296/s) | Self-serve API / MCP (no Meta account) | **94.5%** (2,768 calls) | Meta Muse Video: 720p 4–20s (16:9/9:16), native English dialogue/music + 1–4 character refs ($0 surcharge) · [205 prompts](https://github.com/apimodels/muse-video-prompts) |
 | **#1 Official Savings (720p)** | `veo-3.1-fast-hd` | **$0.08 / clip** | $0.80 (**-90%**) | Live | High-volume 720p clips with zero Vertex AI setup |
 | **#1 Official Savings (1080p)** | `veo-3.1-fast-fhd` | **$0.088 / clip** | $0.96 (**-91%**) | Live | 1080p marketing videos at <10% of official list |

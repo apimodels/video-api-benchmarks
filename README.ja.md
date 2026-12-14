@@ -7,13 +7,14 @@
 
 > Languages: [English](./README.md) · [中文](./README.zh-CN.md) · **日本語** · [한국어](./README.ko.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Português](./README.pt.md)
 
-## 1. 2026年 主要動画生成 API 比較ランキング（2026-12-04 確認）
+## 1. 2026年 主要動画生成 API 比較ランキング（2026-12-15 確認）
 
 [APIMODELS](https://apimodels.app/unified-api) では、1 つの API キーとプリペイド残高（USD、$10 から・新規 $0.20 試用枠付き）で以下の全モデルを共通エンドポイント `POST https://api.apimodels.app/v1/video/generations` から呼び出せます。失敗したジョブやモデレーション拒否は **$0（課金なし）** です。
 
 | カテゴリ 1 位 | Model ID | APIMODELS 料金 | 公式定価 / 割引率 | 30 日間実測成功率 | 向いている用途 |
 |---|---|---:|---:|---:|---|
-| **45秒長尺・70素材参照 1 位** | `happywan` / `happywan-prime` | **$0.045/秒〜**（12/14まで公式10%OFF・通常$0.05/秒） | $0.05/$0.10/$0.20（**公式10%OFF**・Seedance 2.5比**-62〜73%**） | GA稼働中 | Alibaba Wan 4.0：2〜45秒音声付き動画、最大70参照素材、1080P動画編集（Web・Creator MCP `/mcp` 対応） |
+| **45秒サンプル→1080p昇格 1 位** | `kling-4.5-preview` | **$0.065/秒**（480p試作）・**$0.25/秒**（1080p） | **複数テイク費用-64%**（14日内 `draft_task_id` 51秒昇格） | 新規稼働中 | Kling 4.5 Preview：3〜45秒・最大5.2万字絵コンテ・360°商品開封・終了フレーム単独指定 |
+| **45秒長尺・70素材参照 1 位** | `happywan` / `happywan-prime` | **$0.05/秒〜**（720p $0.10・1080p $0.20） | Seedance 2.5比**-62〜70%** | GA稼働中 | Alibaba Wan 4.0：2〜45秒音声付き動画、最大70参照素材、1080P動画編集（Web・Creator MCP `/mcp` 対応） |
 | **720p キャラ固定＆セリフコスパ 1 位** | `muse-video` | **$0.037/秒**（4→5秒は実質$0.0296/秒） | Metaアカウント不要・参照4枚無料 | **94.5%**（2,768件） | Meta Muse Video：720p 4〜20秒（16:9/9:16）英語セリフ・BGM同時生成＋最大4枚キャラ固定 · [205プロンプト集](https://github.com/apimodels/muse-video-prompts/blob/main/README.ja.md) |
 | **公式比割引率 1 位（720p）** | `veo-3.1-fast-hd` | **$0.08 / 本** | $0.80（**-90%**） | 稼働中 | Vertex AI 設定不要で 720p 動画を量産 |
 | **公式比割引率 1 位（1080p）** | `veo-3.1-fast-fhd` | **$0.088 / 本** | $0.96（**-91%**） | 稼働中 | 公式の 1 割未満で 1080p マーケ動画を生成 |
