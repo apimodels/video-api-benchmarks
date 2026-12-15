@@ -1,4 +1,4 @@
-# Kling 4.5 Preview API Production Benchmark: 45s Single-Shot Cinema & `$0.065/s` Sample-to-1080p (`draft_task_id`) Pipeline
+# Kling 4.5 API Production Benchmark: 45s Single-Shot Cinema & `$0.065/s` Sample-to-1080p (`draft_task_id`) Pipeline
 
 Verified production measurements and `ffprobe` container audits for **`kling-4.5-preview`** on **[APIMODELS](https://apimodels.app/models/kling-4.5-preview)** (`POST https://api.apimodels.app/v1/video/generations`, checked `2026-12-15`).
 
