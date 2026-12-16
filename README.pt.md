@@ -13,7 +13,8 @@ Todos os modelos usam `POST https://api.apimodels.app/v1/video/generations` na [
 
 | Campeão da categoria | Model ID | Preço APIMODELS | Tabela oficial / economia | Sucesso medido (30d) | Melhor caso de uso |
 |---|---|---:|---:|---:|---|
-| **#1 45s contínuo e 70 refs** | `happywan` / `happywan-prime` | **a partir de $0.045/s** (10% off -> 14 dez; GA $0.05/s) | $0.05/$0.10/$0.20 (**-10% oficial**, **-62% a -73%** vs Seedance 2.5) | GA ativo | Alibaba Wan 4.0: 2–45s com áudio, 70 referências e edição 1080P (Playground web e Creator MCP `/mcp`) |
+| **#1 60s contínuos 2K e #1 T2V Elo** | `pixverse-v7` (`pixverse-7`) | **$0.043/s** (480p) · **$0.085/s** (720p) · **$0.17/s** (1080p) · **$0.32/s** (2K) | Sem assinatura · **áudio e 1–9 refs $0** | Ativo (40–81s medidos) | PixVerse V7 (#1 Artificial Analysis T2V c/ Áudio `Elo 1209`): 3–60s contínuos e timeline `0.1s` · [Comparativo 60s](https://apimodels.app/pt/compare/pixverse-v7-vs-kling-4-5-vs-happywan) · [Guia de Prompts](https://apimodels.app/pt/pixverse-v7-prompt-guide) |
+| **#1 45s contínuo e 70 refs** | `happywan` / `happywan-prime` | **a partir de $0.05/s** (720p $0.10 · 1080p $0.20) | **-62% a -70%** vs Seedance 2.5 | GA ativo | Alibaba Wan 4.0: 2–45s com áudio, 70 referências e edição 1080P (Playground web e Creator MCP `/mcp`) |
 | **#1 720p personagem fixo e diálogo** | `muse-video` | **$0.037/s** (4→5s = $0.0296/s) | Sem conta Meta · 4 refs grátis | **94.5%** (2.768 chamadas) | Meta Muse Video: 720p 4–20s (16:9/9:16), diálogo/música nativos + até 4 referências grátis · [205 prompts](https://github.com/apimodels/muse-video-prompts/blob/main/README.pt-BR.md) |
 | **#1 Economia oficial (720p)** | `veo-3.1-fast-hd` | **$0.08 / clipe** | $0.80 (**-90%**) | Ativo | Clipes 720p sem configurar Vertex AI |
 | **#1 Economia oficial (1080p)** | `veo-3.1-fast-fhd` | **$0.088 / clipe** | $0.96 (**-91%**) | Ativo | Vídeo 1080p por menos de 10% do preço oficial |
