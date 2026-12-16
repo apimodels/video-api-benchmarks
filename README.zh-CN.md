@@ -12,7 +12,9 @@
 
 ---
 
-## 2026 主力 AI 视频 API 排行榜（2026-12-15 核对）
+## 2026 主力 AI 视频 API 排行榜（2026-12-16 上海 FORCE 大会 Seedance 2.6 发布同步更新）
+
+> **2026-12-16 最新快讯（上海火山引擎 FORCE 原动力大会）**：字节跳动正式发布 **Seedance 2.6（旗舰版 + Flash 版双矩阵）**，重点强化多维参考、已有视频局部编辑（改动作/场景）与无缝视频延长，官方宣布公开 API 近期统一无排他上线。详见：**[Seedance 2.6 官方发布全解析](https://apimodels.app/zh/models/seedance-2.6)** · **[Seedance 2.6 vs Kling 4.5 vs HappyWan 三巨头按镜头混调横评](https://apimodels.app/zh/compare/seedance-2-6-vs-kling-4-5-vs-happywan)** · **[Higgsfield / 即梦 / 假 Unlimited 2.6 渠道核验](https://apimodels.app/zh/compare/higgsfield-dreamina-seedance-2-6)**。
 
 全部模型在 [APIMODELS](https://apimodels.app/zh/unified-api) 上共用统一异步端点 `POST https://api.apimodels.app/v1/video/generations`、一把 API Key 与一份美元余额（$10 起充，新号送 $0.20 试用，支持支付宝 / Stripe 税号发票 / PayPal / USDT，中国大陆直连，**失败调用一律 $0 扣费**）：
 

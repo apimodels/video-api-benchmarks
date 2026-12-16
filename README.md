@@ -12,7 +12,9 @@ Reproducible benchmark scripts, weekly archived 30-day production reliability sn
 
 ---
 
-## 2026 AI Video API Master Leaderboard (checked 2026-12-15)
+## 2026 AI Video API Master Leaderboard (checked 2026-12-16 — Post-FORCE Seedance 2.6 Update)
+
+> **Breaking (Dec 16, 2026 — Volcano Engine FORCE Shanghai):** ByteDance officially unveiled **Seedance 2.6** in dual **Flagship** and **Flash** editions (upgrading multimodal reference, localized in-clip video edit, seamless extend, and anti-jitter heavy physics; public Ark API rolling out shortly). Read our **[Seedance 2.6 FORCE Launch Brief](https://apimodels.app/models/seedance-2.6)**, **[Seedance 2.6 vs Kling 4.5 vs HappyWan Pick-Per-Shot Matrix](./guides/seedance-2-6-vs-kling-4-5-vs-happywan.md)** ([live web matrix](https://apimodels.app/compare/seedance-2-6-vs-kling-4-5-vs-happywan)), and **[Higgsfield / Dreamina / Fake "Unlimited 2.6" Audit](https://apimodels.app/compare/higgsfield-dreamina-seedance-2-6)**.
 
 All models below run on one prepaid USD balance (from $10, $0.20 trial credit) across browser Playgrounds, [Creator MCP Studio (`apimodels.app/mcp`)](https://apimodels.app/mcp), zero-VRAM ComfyUI nodes, and one unified API key on [APIMODELS](https://apimodels.app), with automatic multi-channel failover on popular models and **$0 billing on failed jobs**.
 

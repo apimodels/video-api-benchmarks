@@ -7,7 +7,9 @@
 
 > Languages: [English](./README.md) · [中文](./README.zh-CN.md) · **日本語** · [한국어](./README.ko.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Português](./README.pt.md)
 
-## 1. 2026年 主要動画生成 API 比較ランキング（2026-12-15 確認）
+## 1. 2026年 主要動画生成 API 比較ランキング（2026-12-16 上海 FORCE Seedance 2.6 発表更新）
+
+> **2026-12-16 速報（上海 Volcano Engine FORCE）**：ByteDance が **Seedance 2.6（フラッグシップ版 & Flash 版）** を正式発表（参照・既存映像の部分編集・延長・運動安定性を強化、公開 API 近日開放）。詳細：**[Seedance 2.6 公式発表ブリーフィング](https://apimodels.app/ja/models/seedance-2.6)** · **[Seedance 2.6 vs Kling 4.5 vs HappyWan 3強比較](https://apimodels.app/ja/compare/seedance-2-6-vs-kling-4-5-vs-happywan)** · **[Higgsfield・Dreamina・偽 Unlimited 2.6 監査](https://apimodels.app/ja/compare/higgsfield-dreamina-seedance-2-6)**。
 
 [APIMODELS](https://apimodels.app/unified-api) では、1 つの API キーとプリペイド残高（USD、$10 から・新規 $0.20 試用枠付き）で以下の全モデルを共通エンドポイント `POST https://api.apimodels.app/v1/video/generations` から呼び出せます。失敗したジョブやモデレーション拒否は **$0（課金なし）** です。
 
