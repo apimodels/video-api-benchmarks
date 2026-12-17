@@ -1,0 +1,287 @@
+{
+  "name": "Generate 60-Second 2K Multi-Scene AI Video Commercials with Nano Banana 3 and PixVerse V7",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 60-Second 2K Multi-Scene AI Video Pipeline (Nano Banana 3 + PixVerse V7)\n\n**How it works:**\n1. Generates a high-consistency product/character reference keyframe using **Nano Banana 3** (`/v1/images/generations`).\n2. Feeds `@image1` plus a timestamped multi-beat director script (`[0.0s] ... [15.0s] ... [30.0s] ...`) into **PixVerse V7** (`/v1/video/generations`) for a single-pass 3–60s video up to **Native 2K** with synchronized stereo audio.\n3. Polls until completion and outputs the final MP4 URL.\n\n**Setup:**\n1. Create an API key at [apimodels.app](https://apimodels.app/docs/pixverse-v7).\n2. Configure an **HTTP Header Auth** credential (`Authorization`: `Bearer YOUR_APIMODELS_API_KEY`).",
+        "height": 320,
+        "width": 520,
+        "color": 5
+      },
+      "id": "c2b00002-0000-4000-8000-000000000001",
+      "name": "Sticky Note - Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        -100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "c2b00002-0000-4000-8000-000000000002",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        160,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1",
+              "name": "keyframe_prompt",
+              "value": "Studio product hero shot of a brushed-titanium espresso machine on dark volcanic stone, warm morning sunbeam, crisp steam",
+              "type": "string"
+            },
+            {
+              "id": "f2",
+              "name": "timeline_prompt",
+              "value": "[0.0s] Wide establishing dolly-in on @image1 on volcanic stone counter with soft morning jazz and espresso machine hum. [10.0s] Macro close-up as rich golden crema pours into a double-walled glass cup, realistic steam physics. [20.0s] Pull back to clean tabletop hero frame with warm rim lighting.",
+              "type": "string"
+            },
+            {
+              "id": "f3",
+              "name": "duration",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "f4",
+              "name": "resolution",
+              "value": "1080p",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c2b00002-0000-4000-8000-000000000003",
+      "name": "Set Commercial Storyboard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        380,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apimodels.app/v1/images/generations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'nano-banana-3', prompt: $json.keyframe_prompt, resolution: '2K', aspect_ratio: '16:9' }) }}",
+        "options": {}
+      },
+      "id": "c2b00002-0000-4000-8000-000000000004",
+      "name": "Generate Keyframe (Nano Banana 3)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        620,
+        280
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apimodels-header-auth",
+          "name": "APIMODELS Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apimodels.app/v1/video/generations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'pixverse-v7', prompt: $('Set Commercial Storyboard').item.json.timeline_prompt, duration: $('Set Commercial Storyboard').item.json.duration, resolution: $('Set Commercial Storyboard').item.json.resolution, aspect_ratio: '16:9', audio: true, reference_image_urls: [$json.data[0].url] }) }}",
+        "options": {}
+      },
+      "id": "c2b00002-0000-4000-8000-000000000005",
+      "name": "Submit Multi-Scene Video (PixVerse V7)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        280
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apimodels-header-auth",
+          "name": "APIMODELS Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "id": "c2b00002-0000-4000-8000-000000000006",
+      "name": "Wait 15s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        280
+      ],
+      "webhookId": "pixverse7-wait"
+    },
+    {
+      "parameters": {
+        "url": "https://api.apimodels.app/v1/video/generations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "task_id",
+              "value": "={{ $('Submit Multi-Scene Video (PixVerse V7)').item.json.data.taskId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c2b00002-0000-4000-8000-000000000007",
+      "name": "Poll PixVerse V7 Result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        280
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apimodels-header-auth",
+          "name": "APIMODELS Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "pv7-done",
+              "leftValue": "={{ ($json.data?.status || $json.status || '').toLowerCase() }}",
+              "rightValue": "success",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c2b00002-0000-4000-8000-000000000008",
+      "name": "Is Commercial Complete?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1560,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Set Commercial Storyboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Commercial Storyboard": {
+      "main": [
+        [
+          {
+            "node": "Generate Keyframe (Nano Banana 3)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Keyframe (Nano Banana 3)": {
+      "main": [
+        [
+          {
+            "node": "Submit Multi-Scene Video (PixVerse V7)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit Multi-Scene Video (PixVerse V7)": {
+      "main": [
+        [
+          {
+            "node": "Wait 15s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 15s": {
+      "main": [
+        [
+          {
+            "node": "Poll PixVerse V7 Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll PixVerse V7 Result": {
+      "main": [
+        [
+          {
+            "node": "Is Commercial Complete?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Commercial Complete?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Wait 15s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

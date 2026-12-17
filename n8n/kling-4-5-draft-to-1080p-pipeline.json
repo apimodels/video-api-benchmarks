@@ -1,0 +1,492 @@
+{
+  "name": "Two-Stage AI Video Production with Kling 4.5 (480p Draft to Frame-Locked 1080p Master)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Kling 4.5 Two-Stage Video Pipeline (480p Draft -> 1080p Upgrade)\n\n**How it works:**\n1. Accepts a video prompt, duration (3-45s), aspect ratio, and optional first-frame image URL via an n8n Form.\n2. Renders a fast **480p native-audio draft** via `kling-4.5` to lock camera motion and character performance before paying for full HD.\n3. Pauses on an interactive **n8n Form Approval step** showing the 480p preview URL.\n4. When approved, upgrades the exact same seed & motion (`draft_task_id`) to a **frame-locked 1080p master MP4**.\n\n**Setup (1 minute):**\n1. Get an API key at [apimodels.app](https://apimodels.app/docs/kling-4-5) (includes free trial credit).\n2. Create an **HTTP Header Auth** credential in n8n:\n   - **Name:** `Authorization`\n   - **Value:** `Bearer YOUR_APIMODELS_API_KEY`\n3. Select that credential on the four HTTP Request nodes.",
+        "height": 360,
+        "width": 520,
+        "color": 4
+      },
+      "id": "c1a00001-0000-4000-8000-000000000001",
+      "name": "Sticky Note - Setup & Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Kling 4.5 AI Video Generator",
+        "formDescription": "Generate a 480p draft video first, preview motion & native audio, then upgrade approved takes to 1080p.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Video Prompt",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Duration (seconds, 3-45)",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Aspect Ratio",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "16:9"
+                  },
+                  {
+                    "option": "9:16"
+                  },
+                  {
+                    "option": "1:1"
+                  },
+                  {
+                    "option": "21:9"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "First Frame Image URL (Optional)",
+              "fieldType": "text",
+              "requiredField": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1a00001-0000-4000-8000-000000000002",
+      "name": "Video Brief Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        320
+      ],
+      "webhookId": "kling45-brief-form"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apimodels.app/v1/video/generations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'kling-4.5', prompt: $json['Video Prompt'], duration: Number($json['Duration (seconds, 3-45)'] || 5), aspect_ratio: $json['Aspect Ratio'] || '16:9', resolution: '480p', audio: true, ...( $json['First Frame Image URL (Optional)'] ? { image_url: $json['First Frame Image URL (Optional)'] } : {} ) }) }}",
+        "options": {}
+      },
+      "id": "c1a00001-0000-4000-8000-000000000003",
+      "name": "Submit 480p Draft (Kling 4.5)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        320
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apimodels-header-auth",
+          "name": "APIMODELS Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 12,
+        "unit": "seconds"
+      },
+      "id": "c1a00001-0000-4000-8000-000000000004",
+      "name": "Wait 12s for Draft",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        320
+      ],
+      "webhookId": "kling45-wait-draft"
+    },
+    {
+      "parameters": {
+        "url": "https://api.apimodels.app/v1/video/generations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "task_id",
+              "value": "={{ $('Submit 480p Draft (Kling 4.5)').item.json.data.taskId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1a00001-0000-4000-8000-000000000005",
+      "name": "Poll 480p Draft Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        860,
+        320
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apimodels-header-auth",
+          "name": "APIMODELS Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-draft-done",
+              "leftValue": "={{ ($json.data?.status || $json.status || '').toLowerCase() }}",
+              "rightValue": "success",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c1a00001-0000-4000-8000-000000000006",
+      "name": "Is 480p Draft Ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1080,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "returnBinary",
+        "formTitle": "Review 480p Draft Before 1080p Upgrade",
+        "formDescription": "=Preview your 480p draft MP4: {{ $json.data?.videoUrl || $json.data?.output?.[0] }}",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Upgrade to Frame-Locked 1080p Master?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes - Upgrade to 1080p"
+                  },
+                  {
+                    "option": "No - Keep 480p Draft Only"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1a00001-0000-4000-8000-000000000007",
+      "name": "Approve 1080p Upgrade",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        260
+      ],
+      "webhookId": "kling45-approve-upgrade"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-approved",
+              "leftValue": "={{ $json['Upgrade to Frame-Locked 1080p Master?'] }}",
+              "rightValue": "Yes",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c1a00001-0000-4000-8000-000000000008",
+      "name": "Approved for 1080p?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apimodels.app/v1/video/generations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'kling-4.5', draft_task_id: $('Submit 480p Draft (Kling 4.5)').item.json.data.taskId, resolution: '1080p' }) }}",
+        "options": {}
+      },
+      "id": "c1a00001-0000-4000-8000-000000000009",
+      "name": "Upgrade Draft to 1080p Master",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1780,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apimodels-header-auth",
+          "name": "APIMODELS Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "id": "c1a00001-0000-4000-8000-000000000010",
+      "name": "Wait 15s for 1080p",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2000,
+        200
+      ],
+      "webhookId": "kling45-wait-1080p"
+    },
+    {
+      "parameters": {
+        "url": "https://api.apimodels.app/v1/video/generations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "task_id",
+              "value": "={{ $('Upgrade Draft to 1080p Master').item.json.data.taskId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1a00001-0000-4000-8000-000000000011",
+      "name": "Poll 1080p Master Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2220,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apimodels-header-auth",
+          "name": "APIMODELS Bearer Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-1080p-done",
+              "leftValue": "={{ ($json.data?.status || $json.status || '').toLowerCase() }}",
+              "rightValue": "success",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c1a00001-0000-4000-8000-000000000012",
+      "name": "Is 1080p Master Ready?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2440,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Video Brief Form": {
+      "main": [
+        [
+          {
+            "node": "Submit 480p Draft (Kling 4.5)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit 480p Draft (Kling 4.5)": {
+      "main": [
+        [
+          {
+            "node": "Wait 12s for Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 12s for Draft": {
+      "main": [
+        [
+          {
+            "node": "Poll 480p Draft Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll 480p Draft Status": {
+      "main": [
+        [
+          {
+            "node": "Is 480p Draft Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is 480p Draft Ready?": {
+      "main": [
+        [
+          {
+            "node": "Approve 1080p Upgrade",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 12s for Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve 1080p Upgrade": {
+      "main": [
+        [
+          {
+            "node": "Approved for 1080p?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved for 1080p?": {
+      "main": [
+        [
+          {
+            "node": "Upgrade Draft to 1080p Master",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Upgrade Draft to 1080p Master": {
+      "main": [
+        [
+          {
+            "node": "Wait 15s for 1080p",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 15s for 1080p": {
+      "main": [
+        [
+          {
+            "node": "Poll 1080p Master Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll 1080p Master Status": {
+      "main": [
+        [
+          {
+            "node": "Is 1080p Master Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is 1080p Master Ready?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Wait 15s for 1080p",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
