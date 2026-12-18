@@ -25,7 +25,7 @@ On **December 16, 2026**, ByteDance and Volcano Engine President Tan Dai officia
 | Engine (APIMODELS ID) | Status (2026-12-16) | Winning Production Lane | Live APIMODELS Rate |
 | :--- | :--- | :--- | :--- |
 | **Seedance 2.6 & Flash** (`seedance-2.6` / `seedance-2.6-flash`) | Unveiled Dec 16 · Ark API Shortly | Heavy physical impact weight, director camera obedience, in-clip video edit & extend | Live today via `seedance-2.5` (`$0.120/s+`) & `seedance-2.5-flash` (`$0.091/s+`; `$0.056/s` w/ ref video) |
-| **Kling 4.5** (`kling-4.5` / `kling-4.5-preview`) | **Live GA Now** | 3–45s 2D/3D anime sakuga, 44.1 kHz multilingual lip-sync dialogue & 64%-off draft-to-1080p screening | **`$0.065/s`** (480p Draft) · **`$0.25/s`** (1080p Final via 14d `draft_task_id`) |
+| **Kling 4.5** (`kling-4.5` / `kling-4.5-preview`) | **Live GA Now** | 3–45s 2D/3D anime sakuga, 44.1 kHz multilingual lip-sync dialogue & 64%-off draft-to-1080p screening | **`$0.04165/s`** (480p Draft) · **`$0.16745/s`** (1080p Final via 14d `draft_task_id`) |
 | **HappyWan / Wan 4.0** (`happywan` / `happywan-prime`) | **Live GA Now** | 2–45s volume blocking & up to **70 multimodal reference files** (50 img + 10 vid + 10 aud) + 1080p edit/extend | **`$0.05/s`** (480p) · **`$0.10/s`** (720p) · **`$0.20/s`** (1080p) |
 
 All three ecosystems run behind `POST https://api.apimodels.app/v1/video/generations` and Creator MCP (`https://api.apimodels.app/mcp`) on one prepaid USD balance (`$10` min top-up, never expires, `$0.20` free trial on sign-up, `$0.00` charged on failed tasks).

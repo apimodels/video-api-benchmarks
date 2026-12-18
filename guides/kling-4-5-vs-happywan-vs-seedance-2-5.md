@@ -21,14 +21,14 @@ All three flagship video generation models run on **APIMODELS (`https://apimodel
 | **Video Edit & Extend** | Use `kling-multi-elements` or HappyWan/Seedance | **Yes** — 1080p edit & video extend | **Yes** — edit & multi-round extend (480p/720p) |
 | **Max Prompt Length** | **52,000 EN** / **22,000 CJK** chars | 25,000 chars | Standard multi-language + web search |
 | **Native Synced Audio** | Always-on 44.1kHz stereo dialogue + foley/BGM | Synced dialogue, ambience & music | Synced audio (optional toggle) |
-| **APIMODELS Rate** | **$0.065/s** (480p) · **$0.25/s** (1080p) | **$0.05 / $0.10 / $0.20 per s** (Std) | **$0.120 / $0.270 / $0.669 per s** |
-| **10 Drafts + 1 Final 15s 1080p** | **$13.50** (exact motion & framing preserved) | $10.50 (1080p re-roll changes motion seed) | $28.04 (1080p re-roll) |
+| **APIMODELS Rate** | **$0.04165/s** (480p) · **$0.16745/s** (1080p) | **$0.05 / $0.10 / $0.20 per s** (Std) | **$0.120 / $0.270 / $0.669 per s** |
+| **10 Drafts + 1 Final 15s 1080p** | **$8.76** (exact motion & framing preserved) | $10.50 (1080p re-roll changes motion seed) | $28.04 (1080p re-roll) |
 
 ---
 
 ## 2. Empirical Takeaways from 553 X Clips (11.64M Views) & Same-Prompt Blind Tests
 
 1. **2D/3D AI Anime & High-Velocity Physics (`Kling 4.5` wins)**: Across 553 deduplicated Kling 4.5 X videos, **32.2% (178 clips)** came from Japanese creators and **202 clips** targeted 2D/3D anime sakuga, single-illustration-to-45s scenes, and synchronized Japanese/English dialogue without limb distortion.
-2. **Iterative Multi-Take Studio Economics (`Kling 4.5` wins)**: Exploring 10 camera takes at 480p (`$0.065/s`) and promoting only the director-approved `draft_task_id` to 1080p (`$0.25/s`) cuts a 15-second 10-take budget from **$37.50** (10 × 1080p) down to **$13.50 (-64%)** while locking the exact choreography.
+2. **Iterative Multi-Take Studio Economics (`Kling 4.5` wins)**: Exploring 10 camera takes at 480p (`$0.04165/s`) and promoting only the director-approved `draft_task_id` to 1080p (`$0.16745/s`) cuts a 15-second 10-take budget from **$25.12** (10 × 1080p) down to **$8.76 (-64%)** while locking the exact choreography.
 3. **Large-Cast Multi-Asset Binding (`HappyWan` wins)**: When a single 45-second take needs 3 to 70 reference images, reference videos, and voice samples simultaneously (or direct 1080p video editing at `$0.20/s`), `happywan` is purpose-built for it.
 4. **3D Previs Motion Lock & Multi-Round Video Editing (`Seedance 2.5` wins)**: When locking motion cadence to a 3D blockout previs clip or running multi-round scene extensions across 4–30s, `seedance-2.5` remains the tightest match (track ByteDance's upcoming 45s update at https://apimodels.app/models/seedance-2.6).
