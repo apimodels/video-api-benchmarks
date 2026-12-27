@@ -13,6 +13,7 @@
 
 > **Новинка (27 декабря 2026 — для разработчиков из РФ, СНГ и Гонконга):**
 > - **[Как подключить Claude Code, Cursor, GPT-6, Gemini и видео-API из РФ и СНГ за USDT без зарубежной карты](https://apimodels.app/ru/access/claude-openai-gemini-api-usdt-russia-cis)** · [Гайд в репозитории](./guides/ru-claude-code-cursor-multimodal-api-usdt-2026.md)
+> - **[Сборник 4 прикладных пайплайнов (1 006 аниме-промптов Kling 4.5, юнит-экономика UGC-видео, живой SVG + 3D .glb для Blender, 60с 2K таймлайн + Suno)](./guides/ru-anime-ugc-svg-3d-60s-playbooks-2026.md)**
 > - **[Исправление ошибки OpenAI `403 unsupported_country_region_territory` и блокировок Gemini](https://apimodels.app/ru/access/unsupported-country-region-territory-api-fix)**
 > - Русская документация: **[Claude Code](https://apimodels.app/ru/docs/claude-code)** · **[Cursor IDE + MCP](https://apimodels.app/ru/docs/cursor)** · **[Kling 4.5](https://apimodels.app/ru/docs/kling-4-5)** · **[Seedance 2.6](https://apimodels.app/ru/docs/seedance-2-6)** · **[Nano Banana 3](https://apimodels.app/ru/docs/nano-banana-3)**
 
