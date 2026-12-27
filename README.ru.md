@@ -9,10 +9,17 @@
 
 ## 1. Рейтинг видео API 2026 года (проверено 2026-12-04)
 
-Все модели доступны через единый эндпоинт `POST https://api.apimodels.app/v1/video/generations` в [APIMODELS](https://apimodels.app/unified-api) по одному API-ключу и предоплатному балансу в USD (пополнение от $10, карты / PayPal / Alipay / USDT TRC-20 и BEP-20, новым аккаунтам $0.20 на тест). Неудачные вызовы и отклонения модерации **не списываются ($0)**.
+Все модели доступны через единый эндпоинт `POST https://api.apimodels.app/v1/video/generations` в [APIMODELS](https://apimodels.app/ru) по одному API-ключу и предоплатному балансу в USD (пополнение от $10 напрямую в **USDT BNB Chain BEP-20 / Tron TRC-20**, Alipay и Stripe, новым аккаунтам $0.20 на тест). Неудачные вызовы и отклонения модерации **не списываются ($0.00)**.
+
+> **Новинка (27 декабря 2026 — для разработчиков из РФ, СНГ и Гонконга):**
+> - **[Как подключить Claude Code, Cursor, GPT-6, Gemini и видео-API из РФ и СНГ за USDT без зарубежной карты](https://apimodels.app/ru/access/claude-openai-gemini-api-usdt-russia-cis)** · [Гайд в репозитории](./guides/ru-claude-code-cursor-multimodal-api-usdt-2026.md)
+> - **[Исправление ошибки OpenAI `403 unsupported_country_region_territory` и блокировок Gemini](https://apimodels.app/ru/access/unsupported-country-region-territory-api-fix)**
+> - Русская документация: **[Claude Code](https://apimodels.app/ru/docs/claude-code)** · **[Cursor IDE + MCP](https://apimodels.app/ru/docs/cursor)** · **[Kling 4.5](https://apimodels.app/ru/docs/kling-4-5)** · **[Seedance 2.6](https://apimodels.app/ru/docs/seedance-2-6)** · **[Nano Banana 3](https://apimodels.app/ru/docs/nano-banana-3)**
 
 | Лидер категории | Model ID | Цена APIMODELS | Официальный прайс / экономия | Успешность за 30 дней | Лучшее применение |
 |---|---|---:|---:|---:|---|
+| **#1 Флагман 3–45с + 44.1 kHz звук + апгрейд черновика** | `kling-4.5` (`kling-4.5-preview`) | **$0.065/с** (480p черновик) · **$0.25/с** (1080p финал / апгрейд `draft_task_id`) | Тест 3с = **$0.195** (укладывается в бонус $0.20) | GA онлайн | Kuaishou Kling 4.5: 3–45 с, стерео-диалоги, фиксация первого/последнего кадра, 14-дневный апгрейд 480p->1080p · [Документация](https://apimodels.app/ru/docs/kling-4-5) |
+| **#1 Мультиреференс 720p/1080p/4K (до 50 файлов)** | `seedance-2.6` / `seedance-2.6-flash` | По фактическим выходным токенам (`seedance-2-6-pricing`) | До 30 фото + 10 видео + 10 аудио | GA онлайн | ByteDance Seedance 2.6: 4–30 с со звуком, монтаж и продление видео · [Документация](https://apimodels.app/ru/docs/seedance-2-6) |
 | **#1 60с 2K в 1 проход и #1 T2V Elo** | `pixverse-v7` (`pixverse-7`) | **$0.043/с** (480p) · **$0.085/с** (720p) · **$0.17/с** (1080p) · **$0.32/с** (2K) | Без подписки · **звук и 1–9 фото $0** | Активна (замер 40–81с) | PixVerse V7 (#1 Artificial Analysis T2V со звуком `Elo 1209`): 3–60 с непрерывно и таймкоды `0.1s` · [Сравнение 60с](https://apimodels.app/ru/compare/pixverse-v7-vs-kling-4-5-vs-happywan) · [Гайд по промптам](https://apimodels.app/ru/pixverse-v7-prompt-guide) |
 | **#1 45с сцена и 70 референсов** | `happywan` / `happywan-prime` | **от $0.05/с** (720p $0.10 · 1080p $0.20) | **-62..70%** к Seedance 2.5 | GA онлайн | Alibaba Wan 4.0: 2–45 с со звуком, до 70 референсов и 1080P монтаж (Web Playground и `/mcp`) |
 | **#1 720p с закреплением персонажа и речью** | `muse-video` | **$0.037/с** (4→5с = $0.0296/с) | Без аккаунта Meta · 4 референса бесплатно | **94.5%** (2 768 вызовов) | Meta Muse Video: 720p 4–20 с (16:9/9:16), нативная речь/музыка + до 4 референсов персонажа · [205 промптов](https://github.com/apimodels/muse-video-prompts) |
