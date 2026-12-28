@@ -1,5 +1,7 @@
 # Сравнение API генерации видео в 2026 году: цены, 30-дневная надёжность и шаблоны n8n
 
+[![APIMODELS 30d Reliability](https://apimodels.app/api/v1/badge/overall.svg)](https://apimodels.app/reliability) [![Kling 4.5 Rate & Status](https://apimodels.app/api/v1/badge/kling-4.5.svg)](https://apimodels.app/models/kling-4.5) [![Seedance 2.0 Mini](https://apimodels.app/api/v1/badge/seedance-2.0-mini.svg)](https://apimodels.app/access/seedance-2-0-mini-fast-api) [![Nano Banana 3](https://apimodels.app/api/v1/badge/nano-banana-3.svg)](https://apimodels.app/models/nano-banana-3) [![GPT-6 Luna](https://apimodels.app/api/v1/badge/gpt-6-luna.svg)](https://apimodels.app/models/gpt-6-luna)
+
 [![Live Leaderboard](https://img.shields.io/badge/Live%20Leaderboard-apimodels.app-F5FF60)](https://apimodels.app/compare/ai-video-api-pricing)
 [![30d Reliability JSON](https://img.shields.io/badge/30d%20Reliability-JSON%20Feed-blue)](https://apimodels.app/api/v1/reliability)
 
