@@ -99,6 +99,9 @@ python3 compare_video_apis.py
 ### Hosted MCP for Claude Code, Cursor, Codex & VS Code
 Point any MCP client at **`https://api.apimodels.app/mcp`** (browser OAuth, zero local packages) or run `npx -y apimodels-mcp install` to generate images, videos, OCR, SVGs, and speech directly from your editor.
 
+### Open-Source 2D Anime & Western Comic Character Studio: CharaCraft (`4,479` MIT Assets + `/mcp`)
+- **[CharaCraft (`stimQQ/characraft`)](https://github.com/stimQQ/characraft)** · **[Live Web Studio](https://characraft.wqtfdmscd.workers.dev)** · **[Remote Streamable HTTP `/mcp`](https://characraft.wqtfdmscd.workers.dev/mcp)** · **[Python 3 MCP → Seedream 5.5 + HappyWan Gist](https://gist.github.com/stimQQ/ca03aa9c197128b1cbc0c0bb49aaaf0a)** — browse or query **4,479** MIT-licensed 2D anime & Western comic turnaround sheets, 15-colorway outfits, multi-color portraits, and 3D pose mannequins/depth maps, then synthesize consistent character keyframes with `doubao-seedream-5-5` and animate 2–45s native-audio clips with `happywan` via `POST https://api.apimodels.app/v1/video/generations`.
+
 ## When to Go Direct to the Vendor
 Choose Google Cloud / Vertex AI, BytePlus, Kling AI, or xAI directly if your organization legally requires a direct vendor enterprise DPA, zero-data-retention (ZDR) contract, or a signed contractual SLA.
 
